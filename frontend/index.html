@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarSense | Solar Plant Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="sun">☀</span><div><strong>SolarSense</strong><small>Solar Plant Intelligence</small></div></div>
+    <span class="status"><i></i> API connected</span>
+  </header>
+  <main class="container">
+    <section class="intro"><div><p class="eyebrow">PERFORMANCE MONITORING</p><h1>Solar plant overview</h1><p class="muted">Explore historical generation, model performance and observations requiring investigation.</p></div><button id="refreshBtn">↻ Refresh data</button></section>
+    <section class="stats">
+      <article class="stat"><span>Registered plants</span><b id="plantCount">—</b><small>In SolarSense database</small></article>
+      <article class="stat"><span>Predictions analysed</span><b id="predictionCount">—</b><small>Historical model results</small></article>
+      <article class="stat"><span>Normal observations</span><b id="normalCount">—</b><small>Within calibrated threshold</small></article>
+      <article class="stat warn"><span>Investigate observations</span><b id="investigateCount">—</b><small>Require further review</small></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>Solar plant catalogue</h2><p class="muted">Select a plant to view its analysis.</p></div><span id="message" class="muted">Loading…</span></div>
+      <div id="plants" class="plant-grid"></div>
+    </section>
+    <section id="analysisPanel" class="panel hidden">
+      <div class="panel-head"><div><p class="eyebrow">PLANT ANALYSIS</p><h2 id="plantTitle">Plant details</h2></div><button class="secondary" id="closeAnalysis">Close</button></div>
+      <div class="metrics">
+        <div><span>Total predictions</span><b id="totalPredictions">—</b></div>
+        <div><span>Mean absolute error</span><b id="mae">—</b></div>
+        <div><span>Root mean squared error</span><b id="rmse">—</b></div>
+        <div><span>Normal / Investigate</span><b id="deviationCounts">—</b></div>
+      </div>
+      <div class="chart-wrap"><canvas id="deviationChart"></canvas></div>
+      <h3>Observations marked for investigation</h3>
+      <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Actual AC</th><th>Predicted AC</th><th>Absolute error</th><th>Classification</th></tr></thead><tbody id="deviationRows"></tbody></table></div>
+    </section>
+    <footer>SolarSense · Academic project prototype · Historical data and model results</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
